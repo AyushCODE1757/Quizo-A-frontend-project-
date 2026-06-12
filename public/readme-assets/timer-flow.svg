@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B0F19" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+
+    <!-- Glowing Filters -->
+    <filter id="glowPurple" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="glowGreen" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B" />
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A855F7" />
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="350" rx="16" fill="url(#bgGrad)" />
+  <rect width="798" height="348" x="1" y="1" rx="15" fill="none" stroke="#1E293B" stroke-width="2" />
+
+  <!-- Title -->
+  <text x="40" y="45" font-family="system-ui, sans-serif" font-size="20" font-weight="800" fill="#F8FAFC" letter-spacing="0.5">
+    QuestionTimer.jsx <tspan fill="#A855F7">Dual-useEffect Lifecycle</tspan>
+  </text>
+  <text x="40" y="65" font-family="system-ui, sans-serif" font-size="12" font-weight="500" fill="#64748B">
+    How decoupling timers from UI intervals prevents unnecessary re-rendering and resource leaks
+  </text>
+
+  <!-- Lane 1: TIMEOUT WATCHER (Left) -->
+  <g transform="translate(60, 95)">
+    <!-- Box Header -->
+    <rect width="320" height="150" rx="10" fill="#1E293B" stroke="#A855F7" stroke-width="1.5" stroke-opacity="0.8" filter="url(#glowPurple)" />
+    <text x="16" y="28" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#C084FC">Effect 1: Timeout Watcher</text>
+    <text x="16" y="46" font-family="system-ui, sans-serif" font-size="11" fill="#94A3B8">Dependencies: [timeout, onTimeOut]</text>
+    
+    <!-- Step details -->
+    <g transform="translate(16, 65)">
+      <!-- Step 1 -->
+      <circle cx="8" cy="12" r="7" fill="#A855F7" />
+      <text x="8" y="15" font-family="system-ui, sans-serif" font-size="9" font-weight="900" fill="#0B0F19" text-anchor="middle">1</text>
+      <text x="22" y="15" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#E2E8F0">setTimeout(onTimeOut, 10000)</text>
+
+      <!-- Step 2 -->
+      <circle cx="8" cy="42" r="7" fill="#A855F7" />
+      <text x="8" y="45" font-family="system-ui, sans-serif" font-size="9" font-weight="900" fill="#0B0F19" text-anchor="middle">2</text>
+      <text x="22" y="45" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#E2E8F0">returns () => clearTimeout(timer)</text>
+      <text x="22" y="58" font-family="system-ui, sans-serif" font-size="9.5" fill="#94A3B8">Ensures stale timers are killed if user clicks early</text>
+    </g>
+  </g>
+
+  <!-- Lane 2: INTERVAL TICKER (Right) -->
+  <g transform="translate(420, 95)">
+    <!-- Box Header -->
+    <rect width="320" height="150" rx="10" fill="#1E293B" stroke="#10B981" stroke-width="1.5" stroke-opacity="0.8" filter="url(#glowGreen)" />
+    <text x="16" y="28" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#34D399">Effect 2: Progress Ticker</text>
+    <text x="16" y="46" font-family="system-ui, sans-serif" font-size="11" fill="#94A3B8">Dependencies: [] (Runs once on mount)</text>
+    
+    <!-- Step details -->
+    <g transform="translate(16, 65)">
+      <!-- Step 1 -->
+      <circle cx="8" cy="12" r="7" fill="#10B981" />
+      <text x="8" y="15" font-family="system-ui, sans-serif" font-size="9" font-weight="900" fill="#0B0F19" text-anchor="middle">1</text>
+      <text x="22" y="15" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#E2E8F0">setInterval(..., 100)</text>
+
+      <!-- Step 2 -->
+      <circle cx="8" cy="42" r="7" fill="#10B981" />
+      <text x="8" y="45" font-family="system-ui, sans-serif" font-size="9" font-weight="900" fill="#0B0F19" text-anchor="middle">2</text>
+      <text x="22" y="45" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#E2E8F0">returns () => clearInterval(interval)</text>
+      <text x="22" y="58" font-family="system-ui, sans-serif" font-size="9.5" fill="#94A3B8">Prevents infinite intervals running in background</text>
+    </g>
+  </g>
+
+  <!-- Connectors to HTML5 Progress Bar -->
+  <path d="M 220,245 L 220,275 L 380,275" fill="none" stroke="#A855F7" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#arrowPurple)" />
+  <path d="M 580,245 L 580,275 L 420,275" fill="none" stroke="#10B981" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#arrowGreen)" />
+
+  <!-- Render Progress Bar Representation -->
+  <g transform="translate(200, 290)">
+    <rect width="400" height="20" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1.5" />
+    <rect width="260" height="20" rx="10" fill="#FFFFFF" opacity="0.95" />
+    
+    <!-- Text inside progress bar -->
+    <text x="200" y="14" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#1E293B" text-anchor="middle">HTML5 &lt;progress value={remainingTime} max={timeout} /&gt;</text>
+  </g>
+
+  <!-- Explanations of why this split matters -->
+  <text x="400" y="335" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#64748B" text-anchor="middle">
+    Crucial separation: Re-running interval on every dependency change would reset the ticks and cause visually laggy progress increments.
+  </text>
+</svg>
