@@ -33,7 +33,7 @@ export default function Quiz() {
     }, [handleSelectAnswer]);
 
     if (quizIsComplete) {
-        return <Summary />;
+        return <Summary userAnswers={userAnswers} />;
     }
 
    
